@@ -1,0 +1,20 @@
+﻿@model FinanceApplication.Models.Expense
+
+<h3>Are you sure you want to delete this?</h3>
+
+<p>
+    <strong>Description:</strong> @Model.Description <br />
+    <strong>Category:</strong> @Model.Category <br />
+    <strong>Amount:</strong> @Model.Amount
+</p>
+
+<form asp-action="DeleteConfirm"
+      asp-controller="Expense"
+      method="post">
+
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Eid" />
+
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

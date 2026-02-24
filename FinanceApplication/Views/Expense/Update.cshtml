@@ -1,0 +1,17 @@
+﻿@model  FinanceApplication.Models.Expense
+
+
+<form asp-action="Update" method="post" asp-controller="Expense">
+    <input type="hidden" asp-for="Eid" />
+
+    <label>Description</label>
+    <input asp-for="Description" />
+
+    <label>Category</label>
+    <input asp-for="Category" />
+
+    <label>Amount</label>
+    <input asp-for="Amount" />
+
+    <button type="submit">Update</button>
+</form>

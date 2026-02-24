@@ -1,0 +1,75 @@
+﻿ @model IEnumerable<FinanceApplication.Models.Expense>
+
+<h2>Expense</h2>
+<a class="btn btn-primary mb-3" href="/Expense/Create">Create New Expense</a>
+
+<div class="container">
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Desciption</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+            
+                <tr>
+                    <td>@item.Description</td>
+                    <td>$@item.Amount</td>
+                    <td>@item.Category</td>
+                    <td>@item.Date.ToString("yyyy-MM-dd")</td>
+@*                      <td><a asp-action="Update" asp-controller="Expense" asp-route-id="@item.Eid" class="btn btn-dark">Update</a></td>
+ *@                    <td>
+                        <a asp-action="Update"
+                           asp-route-id="@item.Eid"
+                           class="btn btn-primary btn-sm">
+                            Update
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.Eid"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                        
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<h2>Chart</h2>
+<div>
+    <canvas style="max-width:450px; max-height:450px" id="myChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const ctx = document.getElementById('myChart');
+
+    fetch('/Expense/getChart')
+        .then(response => response.json())
+        .then(data => {
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.map(d => d.category),
+                    datasets: [{
+                        data: data.map(d => d.total),
+                    }]
+                },
+            });
+        });
+</script>

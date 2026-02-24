@@ -1,0 +1,16 @@
+﻿@model FinanceApplication.Models.Cost
+
+<div>
+    <form method="post" asp-action="Add" asp-controller="Cost">
+
+        <label asp-for="Name">Name</label>
+        <input asp-for="Name"/>
+
+        <label asp-for="Amount">Amount</label>
+        <input asp-for="Amount"/>
+
+        <button type="submit" class="btn btn-primary">Add</button>
+
+    </form>
+
+</div>

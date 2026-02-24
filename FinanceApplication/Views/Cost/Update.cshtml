@@ -1,0 +1,14 @@
+﻿@model FinanceApplication.Models.Cost
+
+
+<form asp-action="Update" method="post" asp-controller="Cost">
+    <input type="hidden" asp-for="Id" />
+
+    <label>Name</label>
+    <input asp-for="Name" />
+
+    <label>Amount</label>
+    <input asp-for="Amount" />
+
+    <button type="submit">Update</button>
+    </form>

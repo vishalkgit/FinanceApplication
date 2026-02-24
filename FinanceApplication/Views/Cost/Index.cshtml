@@ -1,0 +1,48 @@
+﻿@model IEnumerable<FinanceApplication.Models.Cost>
+
+<h2>Cost</h2>
+<a class="btn btn-primary mb-3" href="/Cost/Add">Add New Cost</a>
+
+<div>
+
+    <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+    
+            <tbody>
+    
+                @foreach (var item in Model)
+                {
+                
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Name</td>
+                        <td>$@item.Amount</td>
+                        <td>
+                            <a asp-action="Update"
+                               asp-route-id="@item.Id"
+                               class="btn btn-primary btn-sm">
+                                Update
+                            </a>
+    
+                            <a asp-action="Delete"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                            </td>
+                    </tr>
+    
+                }
+    
+            </tbody>
+    
+        </table>
+
+</div>
